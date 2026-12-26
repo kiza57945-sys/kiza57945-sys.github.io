@@ -7,14 +7,14 @@ const AR = {
   home:'الرئيسية', friends:'الأصدقاء', explore:'استكشف', more:'المزيد', notifs:'الإشعارات', profile:'حسابي', addStory:'أضف قصة', mind:'بم تفكر؟', post:'نشر', newPost:'منشور جديد', photo:'إضافة صورة', share:'مشاركة', comments:'التعليقات', write:'اكتب تعليقاً…', send:'إرسال', del:'حذف', sure:'هل تريد الحذف؟', empty:'لا يوجد شيء هنا بعد', search:'ابحث عن أشخاص…',
   add:'إضافة صديق', sent:'إلغاء الطلب', accept:'قبول', reject:'رفض', unfriend:'إزالة الصديق', requests:'طلبات الصداقة', myFriends:'أصدقاؤك', suggest:'أشخاص قد تعرفهم',
   like:'أعجب بمنشورك', comment:'علّق على منشورك', friend_request:'أرسل لك طلب صداقة', friend_accept:'قبل طلب صداقتك', edit:'تعديل الحساب', bio:'نبذة عنك', save:'حفظ', avatar:'تغيير الصورة', logout:'تسجيل الخروج',
-  bad:'البيانات غير صحيحة', badId:'اكتب بريداً صحيحاً', code:'رمز التحقق', welcome:'أنشئ حسابك', tagline:'انضم إلى Socialix وشارك لحظاتك', pass2:'تأكيد كلمة المرور', match:'كلمتا المرور غير متطابقتين', hint:'8 أحرف على الأقل', weak:'ضعيفة', mid:'متوسطة', strong:'قوية', sentTo:'أرسلنا رمز التحقق إلى', verify:'تأكيد', resend:'إعادة إرسال الرمز', resent:'أرسلنا الرمز من جديد', badCode:'الرمز خطأ أو انتهت صلاحيته', wait:'انتظر قليلاً ثم حاول', mail:'تعذّر إرسال الرمز إلى هذا البريد', short:'كلمة المرور 8 أحرف على الأقل', needName:'اكتب اسمك', exists:'هذا الحساب مسجل بالفعل', err:'حدث خطأ، حاول مرة أخرى', big:'الصورة أكبر من 5 ميجا', copied:'تم نسخ النص', now:'الآن', back:'رجوع'
+  bad:'البيانات غير صحيحة', badId:'اكتب بريداً صحيحاً', code:'رمز التحقق', setup:'إرسال البريد لم يُضبط بعد', welcome:'أنشئ حسابك', tagline:'انضم إلى Socialix وشارك لحظاتك', pass2:'تأكيد كلمة المرور', match:'كلمتا المرور غير متطابقتين', hint:'8 أحرف على الأقل', weak:'ضعيفة', mid:'متوسطة', strong:'قوية', sentTo:'أرسلنا رمز التحقق إلى', verify:'تأكيد', resend:'إعادة إرسال الرمز', resent:'أرسلنا الرمز من جديد', badCode:'الرمز خطأ أو انتهت صلاحيته', wait:'انتظر قليلاً ثم حاول', mail:'تعذّر إرسال الرمز إلى هذا البريد', short:'كلمة المرور 8 أحرف على الأقل', needName:'اكتب اسمك', exists:'هذا الحساب مسجل بالفعل', err:'حدث خطأ، حاول مرة أخرى', big:'الصورة أكبر من 5 ميجا', copied:'تم نسخ النص', now:'الآن', back:'رجوع'
 };
 const EN = {
   ident:'Email', pass:'Password', login:'Log in', create:'Create new account', name:'Name', signup:'Sign up', have:'I already have an account', lang:'English',
   home:'Home', friends:'Friends', explore:'Explore', more:'More', notifs:'Notifications', profile:'Profile', addStory:'Add Story', mind:"What's on your mind?", post:'Post', newPost:'New post', photo:'Add photo', share:'Share', comments:'Comments', write:'Write a comment…', send:'Send', del:'Delete', sure:'Delete this?', empty:'Nothing here yet', search:'Search people…',
   add:'Add friend', sent:'Cancel request', accept:'Accept', reject:'Decline', unfriend:'Unfriend', requests:'Friend requests', myFriends:'Your friends', suggest:'People you may know',
   like:'liked your post', comment:'commented on your post', friend_request:'sent you a friend request', friend_accept:'accepted your friend request', edit:'Edit profile', bio:'Bio', save:'Save', avatar:'Change photo', logout:'Log out',
-  bad:'Wrong email or password', badId:'Enter a valid email', code:'Verification code', welcome:'Create your account', tagline:'Join Socialix and share your moments', pass2:'Confirm password', match:'Passwords do not match', hint:'At least 8 characters', weak:'Weak', mid:'Medium', strong:'Strong', sentTo:'We sent a code to', verify:'Verify', resend:'Resend code', resent:'Code sent again', badCode:'Wrong or expired code', wait:'Wait a moment and try again', mail:'Could not send a code to this email', short:'Password needs 8+ characters', needName:'Enter your name', exists:'Account already exists', err:'Something went wrong', big:'Image is larger than 5 MB', copied:'Copied', now:'now', back:'Back'
+  bad:'Wrong email or password', badId:'Enter a valid email', code:'Verification code', setup:'Email sending is not set up yet', welcome:'Create your account', tagline:'Join Socialix and share your moments', pass2:'Confirm password', match:'Passwords do not match', hint:'At least 8 characters', weak:'Weak', mid:'Medium', strong:'Strong', sentTo:'We sent a code to', verify:'Verify', resend:'Resend code', resent:'Code sent again', badCode:'Wrong or expired code', wait:'Wait a moment and try again', mail:'Could not send a code to this email', short:'Password needs 8+ characters', needName:'Enter your name', exists:'Account already exists', err:'Something went wrong', big:'Image is larger than 5 MB', copied:'Copied', now:'now', back:'Back'
 };
 let lang = 'ar';
 try { lang = localStorage.getItem('lang') || 'ar'; } catch {}
@@ -63,9 +63,15 @@ const ago = d => { const s = (Date.now() - new Date(d)) / 1000; if (s < 60) retu
 
 /* ---------- auth ---------- */
 const toEmail = v => { v = v.trim().toLowerCase(); return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? v : null; };
-const mailError = e => toast(t(e.status === 429 ? 'wait' : e.code === 'user_already_exists' ? 'exists' : e.code === 'weak_password' ? 'short' : /email/i.test(e.code + e.message) ? 'mail' : 'err'));
+const sendCode = async (email, password, name = '') => {
+  const r = await fetch(`${URL_}/functions/v1/signup`, { method:'POST', headers:{ 'Content-Type':'application/json', apikey:KEY }, body:JSON.stringify({ email, password, name }) });
+  const j = await r.json().catch(() => ({}));
+  if (r.ok) return true;
+  toast(t(['setup', 'wait', 'exists', 'mail', 'short'].includes(j.error) ? j.error : 'err'));
+  return false;
+};
 
-function verify(email) {
+function verify(email, password) {
   setDir();
   app.innerHTML = `${DECO}<form class="auth" novalidate>
     <div class="hero"><img src="logo.png" alt=""><h1 class="brand">Social<b>ix</b></h1></div>
@@ -83,13 +89,11 @@ function verify(email) {
     try {
       const { error } = await sb.auth.verifyOtp({ email, token, type:'email' });
       if (error) return toast(t(error.status === 429 ? 'wait' : 'badCode'));
+      await sb.auth.updateUser({ password });
       await start();
     } catch { toast(t('err')); } finally { btn.disabled = false; }
   };
-  $('#again').onclick = async () => {
-    const { error } = await sb.auth.resend({ type:'signup', email });
-    error ? mailError(error) : toast(t('resent'));
-  };
+  $('#again').onclick = async () => { try { if (await sendCode(email, password)) toast(t('resent')); } catch { toast(t('err')); } };
 }
 
 function auth(signup = false) {
@@ -117,16 +121,13 @@ function auth(signup = false) {
     btn.disabled = true;
     try {
       if (signup) {
-        const { data, error } = await sb.auth.signUp({ email, password, options:{ data:{ name:$('#nm').value.trim() } } });
-        if (error) return mailError(error);
-        if (data.user?.identities?.length === 0) return toast(t('exists'));
-        return data.session ? await start() : verify(email);
+        if (await sendCode(email, password, $('#nm').value.trim())) verify(email, password);
+        return;
       }
       const { error } = await sb.auth.signInWithPassword({ email, password });
       if (error?.code === 'email_not_confirmed') {
-        const r = await sb.auth.resend({ type:'signup', email });
-        if (r.error) mailError(r.error);
-        return verify(email);
+        await sendCode(email, password);
+        return verify(email, password);
       }
       if (error) return toast(t(error.code === 'invalid_credentials' ? 'bad' : 'err'));
       await start();
