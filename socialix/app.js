@@ -3,18 +3,18 @@ const KEY = 'sb_publishable_D2iNJz_8yzJnJhUgLRW8gA_rZb3gm_P';
 const sb = supabase.createClient(URL_, KEY);
 
 const AR = {
-  ident:'البريد الإلكتروني أو رقم الهاتف', pass:'كلمة المرور', login:'تسجيل الدخول', or:'أو المتابعة عبر', create:'إنشاء حساب جديد', name:'الاسم', signup:'إنشاء الحساب', have:'لديّ حساب بالفعل', lang:'العربية',
+  ident:'البريد الإلكتروني', pass:'كلمة المرور', login:'تسجيل الدخول', create:'إنشاء حساب جديد', name:'الاسم', signup:'إنشاء الحساب', have:'لديّ حساب بالفعل', lang:'العربية',
   home:'الرئيسية', friends:'الأصدقاء', explore:'استكشف', more:'المزيد', notifs:'الإشعارات', profile:'حسابي', addStory:'أضف قصة', mind:'بم تفكر؟', post:'نشر', newPost:'منشور جديد', photo:'إضافة صورة', share:'مشاركة', comments:'التعليقات', write:'اكتب تعليقاً…', send:'إرسال', del:'حذف', sure:'هل تريد الحذف؟', empty:'لا يوجد شيء هنا بعد', search:'ابحث عن أشخاص…',
   add:'إضافة صديق', sent:'إلغاء الطلب', accept:'قبول', reject:'رفض', unfriend:'إزالة الصديق', requests:'طلبات الصداقة', myFriends:'أصدقاؤك', suggest:'أشخاص قد تعرفهم',
   like:'أعجب بمنشورك', comment:'علّق على منشورك', friend_request:'أرسل لك طلب صداقة', friend_accept:'قبل طلب صداقتك', edit:'تعديل الحساب', bio:'نبذة عنك', save:'حفظ', avatar:'تغيير الصورة', logout:'تسجيل الخروج',
-  bad:'البيانات غير صحيحة', badId:'اكتب بريداً أو رقم هاتف صحيحاً', short:'كلمة المرور 8 أحرف على الأقل', needName:'اكتب اسمك', exists:'هذا الحساب مسجل بالفعل', off:'الدخول بهذه الطريقة لم يُفعَّل بعد', err:'حدث خطأ، حاول مرة أخرى', big:'الصورة أكبر من 5 ميجا', copied:'تم نسخ النص', now:'الآن', back:'رجوع'
+  bad:'البيانات غير صحيحة', badId:'اكتب بريداً صحيحاً', code:'رمز التحقق', sentTo:'أرسلنا رمز التحقق إلى', verify:'تأكيد', resend:'إعادة إرسال الرمز', resent:'أرسلنا الرمز من جديد', badCode:'الرمز خطأ أو انتهت صلاحيته', wait:'انتظر قليلاً ثم حاول', mail:'تعذّر إرسال الرمز إلى هذا البريد', short:'كلمة المرور 8 أحرف على الأقل', needName:'اكتب اسمك', exists:'هذا الحساب مسجل بالفعل', err:'حدث خطأ، حاول مرة أخرى', big:'الصورة أكبر من 5 ميجا', copied:'تم نسخ النص', now:'الآن', back:'رجوع'
 };
 const EN = {
-  ident:'Email or phone number', pass:'Password', login:'Log in', or:'Or continue with', create:'Create new account', name:'Name', signup:'Sign up', have:'I already have an account', lang:'English',
+  ident:'Email', pass:'Password', login:'Log in', create:'Create new account', name:'Name', signup:'Sign up', have:'I already have an account', lang:'English',
   home:'Home', friends:'Friends', explore:'Explore', more:'More', notifs:'Notifications', profile:'Profile', addStory:'Add Story', mind:"What's on your mind?", post:'Post', newPost:'New post', photo:'Add photo', share:'Share', comments:'Comments', write:'Write a comment…', send:'Send', del:'Delete', sure:'Delete this?', empty:'Nothing here yet', search:'Search people…',
   add:'Add friend', sent:'Cancel request', accept:'Accept', reject:'Decline', unfriend:'Unfriend', requests:'Friend requests', myFriends:'Your friends', suggest:'People you may know',
   like:'liked your post', comment:'commented on your post', friend_request:'sent you a friend request', friend_accept:'accepted your friend request', edit:'Edit profile', bio:'Bio', save:'Save', avatar:'Change photo', logout:'Log out',
-  bad:'Wrong email/phone or password', badId:'Enter a valid email or phone number', short:'Password needs 8+ characters', needName:'Enter your name', exists:'Account already exists', off:'This sign-in method is not enabled yet', err:'Something went wrong', big:'Image is larger than 5 MB', copied:'Copied', now:'now', back:'Back'
+  bad:'Wrong email or password', badId:'Enter a valid email', code:'Verification code', sentTo:'We sent a code to', verify:'Verify', resend:'Resend code', resent:'Code sent again', badCode:'Wrong or expired code', wait:'Wait a moment and try again', mail:'Could not send a code to this email', short:'Password needs 8+ characters', needName:'Enter your name', exists:'Account already exists', err:'Something went wrong', big:'Image is larger than 5 MB', copied:'Copied', now:'now', back:'Back'
 };
 let lang = 'ar';
 try { lang = localStorage.getItem('lang') || 'ar'; } catch {}
@@ -46,7 +46,6 @@ const I = {
   share:ic('<path d="M14 5l7 7-7 7v-4c-6 0-9 2-11 5 0-6 3-11 11-11z"/>'),
   trash:ic('<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>'),
   check:ic('<path d="M12 2l2.6 2 3.3-.1 1 3.100 2.7 1.9-1.100 3.100 1.100 3.100-2.700 1.900-1 3.100-3.300-.1L12 22l-2.6-2-3.3.1-1-3.100-2.700-1.900L3.500 12 2.400 8.900 5.100 7l1-3.100 3.300.1z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'),
-  g:'<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.600 1.200 9.100 3.600l6.800-6.800C35.800 2.400 30.300 0 24 0 14.600 0 6.500 5.400 2.600 13.200l7.900 6.100C12.400 13.600 17.700 9.500 24 9.5z"/><path fill="#4285F4" d="M47 24.500c0-1.600-.1-3.100-.4-4.500H24v9h12.900c-.6 3-2.300 5.500-4.800 7.200l7.700 6C44.300 38 47 31.800 47 24.500z"/><path fill="#FBBC05" d="M10.500 28.700a14.500 14.500 0 010-9.400l-7.900-6.100a24 24 0 000 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>'
 };
 const DECO = `<svg class="deco" viewBox="0 0 400 800" preserveAspectRatio="none" style="stroke:none">
 <defs><linearGradient id="a" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f74ff"/><stop offset=".55" stop-color="#0a1f5c"/><stop offset="1" stop-color="#040a1c"/></linearGradient></defs>
@@ -62,12 +61,35 @@ const who = p => `<span class="who">${esc(p.name)}${p.verified ? I.check : ''}</
 const ago = d => { const s = (Date.now() - new Date(d)) / 1000; if (s < 60) return t('now'); const f = new Intl.RelativeTimeFormat(lang, { numeric:'auto', style:'short' }); return s < 3600 ? f.format(-Math.floor(s/60), 'minute') : s < 86400 ? f.format(-Math.floor(s/3600), 'hour') : f.format(-Math.floor(s/86400), 'day'); };
 
 /* ---------- auth ---------- */
-const toEmail = v => {
-  v = v.trim().toLowerCase();
-  if (v.includes('@')) return v;
-  const d = v.replace(/[\s()-]/g, '').replace(/^(\+|00)/, '').replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632);
-  return /^\d{8,15}$/.test(d) ? `${d}@phone.socialix.app` : null;
-};
+const toEmail = v => { v = v.trim().toLowerCase(); return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? v : null; };
+const mailError = e => toast(t(e.status === 429 ? 'wait' : e.code === 'user_already_exists' ? 'exists' : e.code === 'weak_password' ? 'short' : /email/i.test(e.code + e.message) ? 'mail' : 'err'));
+
+function verify(email) {
+  setDir();
+  app.innerHTML = `${DECO}<form class="auth" novalidate>
+    <div class="hero"><img src="logo.png" alt=""><h1 class="brand">Social<b>ix</b></h1></div>
+    <p class="mute" style="text-align:center;margin-bottom:18px">${t('sentTo')}<br><bdi>${esc(email)}</bdi></p>
+    <label class="field">${I.lock}<input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="${t('code')}"></label>
+    <button class="primary">${t('verify')}</button>
+    <button type="button" id="again" style="margin:22px 0">${t('resend')}</button>
+    <button type="button" class="ghost" data-a="mode" data-s="">${t('back')}</button>
+  </form>`;
+  app.querySelector('form').onsubmit = async e => {
+    e.preventDefault();
+    const token = $('#otp').value.replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/\D/g, ''), btn = e.target.querySelector('.primary');
+    if (!token) return;
+    btn.disabled = true;
+    try {
+      const { error } = await sb.auth.verifyOtp({ email, token, type:'email' });
+      if (error) return toast(t(error.status === 429 ? 'wait' : 'badCode'));
+      await start();
+    } catch { toast(t('err')); } finally { btn.disabled = false; }
+  };
+  $('#again').onclick = async () => {
+    const { error } = await sb.auth.resend({ type:'signup', email });
+    error ? mailError(error) : toast(t('resent'));
+  };
+}
 
 function auth(signup = false) {
   setDir();
@@ -78,8 +100,7 @@ function auth(signup = false) {
     <label class="field">${I.user}<input id="id" placeholder="${t('ident')}" autocomplete="username"></label>
     <label class="field">${I.lock}<input id="pw" type="password" placeholder="${t('pass')}" autocomplete="${signup ? 'new-password' : 'current-password'}"><button type="button" data-a="eye">${I.eyeoff}</button></label>
     <button class="primary">${signup ? I.adduser + t('signup') : I.login + t('login')}</button>
-    ${signup ? '<div style="height:20px"></div>' : `<div class="or">${t('or')}</div>
-    <div class="social"><button type="button" data-a="oauth" data-p="google" aria-label="Google">${I.g}</button></div>`}
+    <div style="height:20px"></div>
     <button type="button" class="ghost" data-a="mode" data-s="${signup ? '' : 1}">${signup ? t('have') : I.adduser + t('create')}</button>
   </form>`;
   app.querySelector('form').onsubmit = async e => {
@@ -91,23 +112,21 @@ function auth(signup = false) {
     btn.disabled = true;
     try {
       if (signup) {
-        const r = await fetch(`${URL_}/functions/v1/signup`, { method:'POST', headers:{ 'Content-Type':'application/json', apikey:KEY }, body:JSON.stringify({ email, password, name:$('#nm').value }) });
-        const j = await r.json();
-        if (!r.ok) return toast(t(j.error === 'exists' ? 'exists' : 'err'));
+        const { data, error } = await sb.auth.signUp({ email, password, options:{ data:{ name:$('#nm').value.trim() } } });
+        if (error) return mailError(error);
+        if (data.user?.identities?.length === 0) return toast(t('exists'));
+        return data.session ? await start() : verify(email);
       }
       const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error?.code === 'email_not_confirmed') {
+        const r = await sb.auth.resend({ type:'signup', email });
+        if (r.error) mailError(r.error);
+        return verify(email);
+      }
       if (error) return toast(t(error.code === 'invalid_credentials' ? 'bad' : 'err'));
       await start();
     } catch { toast(t('err')); } finally { btn.disabled = false; }
   };
-}
-
-async function oauth(provider) {
-  try {
-    const s = await (await fetch(`${URL_}/auth/v1/settings`, { headers:{ apikey:KEY } })).json();
-    if (!s.external?.[provider]) return toast(t('off'));
-    await sb.auth.signInWithOAuth({ provider, options:{ redirectTo: location.origin + location.pathname } });
-  } catch { toast(t('err')); }
 }
 
 /* ---------- shell ---------- */
@@ -283,7 +302,6 @@ const actions = {
   lang() { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('lang', lang); } catch {} me ? go(tab) : auth(); },
   eye(el) { const p = $('#pw'); p.type = p.type === 'password' ? 'text' : 'password'; el.innerHTML = p.type === 'password' ? I.eyeoff : I.eye; },
   mode(el) { auth(!!el.dataset.s); },
-  oauth(el) { return oauth(el.dataset.p); },
   go(el) { return go(el.dataset.to); },
   user(el) { return go('profile', el.dataset.u); },
   compose, edit: editProfile,
