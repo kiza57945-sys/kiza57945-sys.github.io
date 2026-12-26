@@ -7,14 +7,14 @@ const AR = {
   home:'الرئيسية', friends:'الأصدقاء', explore:'استكشف', more:'المزيد', notifs:'الإشعارات', profile:'حسابي', addStory:'أضف قصة', mind:'بم تفكر؟', post:'نشر', newPost:'منشور جديد', photo:'إضافة صورة', share:'مشاركة', comments:'التعليقات', write:'اكتب تعليقاً…', send:'إرسال', del:'حذف', sure:'هل تريد الحذف؟', empty:'لا يوجد شيء هنا بعد', search:'ابحث عن أشخاص…',
   add:'إضافة صديق', sent:'إلغاء الطلب', accept:'قبول', reject:'رفض', unfriend:'إزالة الصديق', requests:'طلبات الصداقة', myFriends:'أصدقاؤك', suggest:'أشخاص قد تعرفهم',
   like:'أعجب بمنشورك', comment:'علّق على منشورك', friend_request:'أرسل لك طلب صداقة', friend_accept:'قبل طلب صداقتك', edit:'تعديل الحساب', bio:'نبذة عنك', save:'حفظ', avatar:'تغيير الصورة', logout:'تسجيل الخروج',
-  bad:'البيانات غير صحيحة', badId:'اكتب بريداً صحيحاً', code:'رمز التحقق', sentTo:'أرسلنا رمز التحقق إلى', verify:'تأكيد', resend:'إعادة إرسال الرمز', resent:'أرسلنا الرمز من جديد', badCode:'الرمز خطأ أو انتهت صلاحيته', wait:'انتظر قليلاً ثم حاول', mail:'تعذّر إرسال الرمز إلى هذا البريد', short:'كلمة المرور 8 أحرف على الأقل', needName:'اكتب اسمك', exists:'هذا الحساب مسجل بالفعل', err:'حدث خطأ، حاول مرة أخرى', big:'الصورة أكبر من 5 ميجا', copied:'تم نسخ النص', now:'الآن', back:'رجوع'
+  bad:'البيانات غير صحيحة', badId:'اكتب بريداً صحيحاً', code:'رمز التحقق', welcome:'أنشئ حسابك', tagline:'انضم إلى Socialix وشارك لحظاتك', pass2:'تأكيد كلمة المرور', match:'كلمتا المرور غير متطابقتين', hint:'8 أحرف على الأقل', weak:'ضعيفة', mid:'متوسطة', strong:'قوية', sentTo:'أرسلنا رمز التحقق إلى', verify:'تأكيد', resend:'إعادة إرسال الرمز', resent:'أرسلنا الرمز من جديد', badCode:'الرمز خطأ أو انتهت صلاحيته', wait:'انتظر قليلاً ثم حاول', mail:'تعذّر إرسال الرمز إلى هذا البريد', short:'كلمة المرور 8 أحرف على الأقل', needName:'اكتب اسمك', exists:'هذا الحساب مسجل بالفعل', err:'حدث خطأ، حاول مرة أخرى', big:'الصورة أكبر من 5 ميجا', copied:'تم نسخ النص', now:'الآن', back:'رجوع'
 };
 const EN = {
   ident:'Email', pass:'Password', login:'Log in', create:'Create new account', name:'Name', signup:'Sign up', have:'I already have an account', lang:'English',
   home:'Home', friends:'Friends', explore:'Explore', more:'More', notifs:'Notifications', profile:'Profile', addStory:'Add Story', mind:"What's on your mind?", post:'Post', newPost:'New post', photo:'Add photo', share:'Share', comments:'Comments', write:'Write a comment…', send:'Send', del:'Delete', sure:'Delete this?', empty:'Nothing here yet', search:'Search people…',
   add:'Add friend', sent:'Cancel request', accept:'Accept', reject:'Decline', unfriend:'Unfriend', requests:'Friend requests', myFriends:'Your friends', suggest:'People you may know',
   like:'liked your post', comment:'commented on your post', friend_request:'sent you a friend request', friend_accept:'accepted your friend request', edit:'Edit profile', bio:'Bio', save:'Save', avatar:'Change photo', logout:'Log out',
-  bad:'Wrong email or password', badId:'Enter a valid email', code:'Verification code', sentTo:'We sent a code to', verify:'Verify', resend:'Resend code', resent:'Code sent again', badCode:'Wrong or expired code', wait:'Wait a moment and try again', mail:'Could not send a code to this email', short:'Password needs 8+ characters', needName:'Enter your name', exists:'Account already exists', err:'Something went wrong', big:'Image is larger than 5 MB', copied:'Copied', now:'now', back:'Back'
+  bad:'Wrong email or password', badId:'Enter a valid email', code:'Verification code', welcome:'Create your account', tagline:'Join Socialix and share your moments', pass2:'Confirm password', match:'Passwords do not match', hint:'At least 8 characters', weak:'Weak', mid:'Medium', strong:'Strong', sentTo:'We sent a code to', verify:'Verify', resend:'Resend code', resent:'Code sent again', badCode:'Wrong or expired code', wait:'Wait a moment and try again', mail:'Could not send a code to this email', short:'Password needs 8+ characters', needName:'Enter your name', exists:'Account already exists', err:'Something went wrong', big:'Image is larger than 5 MB', copied:'Copied', now:'now', back:'Back'
 };
 let lang = 'ar';
 try { lang = localStorage.getItem('lang') || 'ar'; } catch {}
@@ -27,6 +27,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const ic = d => `<svg viewBox="0 0 24 24">${d}</svg>`;
 const I = {
   user:ic('<circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21v-2c0-3 3.5-5 8-5s8 2 8 5v2z" fill="currentColor"/>'),
+  mail:ic('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>'),
   lock:ic('<rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 018 0v3"/>'),
   eye:ic('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
   eyeoff:ic('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 3l16 18"/>'),
@@ -93,14 +94,17 @@ function verify(email) {
 
 function auth(signup = false) {
   setDir();
-  app.innerHTML = `${DECO}<form class="auth" novalidate>
+  app.innerHTML = `${DECO}<form class="auth ${signup ? 'lux' : ''}" novalidate>
     <button type="button" class="lang" data-a="lang">${I.globe}${t('lang')} ▾</button>
     <div class="hero"><img src="logo.png" alt=""><h1 class="brand">Social<b>ix</b></h1></div>
+    ${signup ? `<div class="glass"><h2>${t('welcome')}</h2><p class="sub">${t('tagline')}</p>` : ''}
     ${signup ? `<label class="field">${I.user}<input id="nm" maxlength="60" placeholder="${t('name')}" autocomplete="name"></label>` : ''}
-    <label class="field">${I.user}<input id="id" placeholder="${t('ident')}" autocomplete="username"></label>
+    <label class="field">${I.mail}<input id="id" type="email" dir="auto" placeholder="${t('ident')}" autocomplete="username"></label>
     <label class="field">${I.lock}<input id="pw" type="password" placeholder="${t('pass')}" autocomplete="${signup ? 'new-password' : 'current-password'}"><button type="button" data-a="eye">${I.eyeoff}</button></label>
+    ${signup ? `<div class="meter" id="meter"><i></i><i></i><i></i><small>${t('hint')}</small></div>
+    <label class="field">${I.lock}<input id="pw2" type="password" placeholder="${t('pass2')}" autocomplete="new-password"></label>` : ''}
     <button class="primary">${signup ? I.adduser + t('signup') : I.login + t('login')}</button>
-    <div style="height:20px"></div>
+    ${signup ? '</div>' : ''}<div style="height:20px"></div>
     <button type="button" class="ghost" data-a="mode" data-s="${signup ? '' : 1}">${signup ? t('have') : I.adduser + t('create')}</button>
   </form>`;
   app.querySelector('form').onsubmit = async e => {
@@ -109,6 +113,7 @@ function auth(signup = false) {
     if (!email) return toast(t('badId'));
     if (signup && !$('#nm').value.trim()) return toast(t('needName'));
     if (password.length < (signup ? 8 : 1)) return toast(t(signup ? 'short' : 'bad'));
+    if (signup && password !== $('#pw2').value) return toast(t('match'));
     btn.disabled = true;
     try {
       if (signup) {
@@ -300,7 +305,7 @@ function viewStory(i) {
 /* ---------- actions ---------- */
 const actions = {
   lang() { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('lang', lang); } catch {} me ? go(tab) : auth(); },
-  eye(el) { const p = $('#pw'); p.type = p.type === 'password' ? 'text' : 'password'; el.innerHTML = p.type === 'password' ? I.eyeoff : I.eye; },
+  eye(el) { const p = $('#pw'); p.type = p.type === 'password' ? 'text' : 'password'; if ($('#pw2')) $('#pw2').type = p.type; el.innerHTML = p.type === 'password' ? I.eyeoff : I.eye; },
   mode(el) { auth(!!el.dataset.s); },
   go(el) { return go(el.dataset.to); },
   user(el) { return go('profile', el.dataset.u); },
@@ -338,6 +343,13 @@ app.addEventListener('click', async e => {
 });
 let timer;
 app.addEventListener('input', e => {
+  const m = $('#meter');
+  if (e.target.id === 'pw' && m) {
+    const v = e.target.value;
+    const n = !v ? 0 : v.length < 8 ? 1 : (v.length >= 12) + /\d/.test(v) + /[^\p{L}\d]/u.test(v) >= 2 ? 3 : 2;
+    m.dataset.n = n;
+    m.querySelector('small').textContent = t(['hint', 'weak', 'mid', 'strong'][n]);
+  }
   if (e.target.id !== 'q') return;
   clearTimeout(timer);
   timer = setTimeout(async () => { const q = e.target.value.trim(), html = await people(q); const r = $('#results'); if (r && e.target.value.trim() === q) r.innerHTML = html; }, 300);

@@ -87,3 +87,20 @@ h3{margin:16px 2px 4px;font-size:16px}
 .profile .who{justify-content:center;font-size:22px}
 #toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#1d2b52;padding:10px 18px;border-radius:30px;z-index:20;opacity:0;pointer-events:none;transition:.2s;width:max-content;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
+
+.lux .hero{margin:6px 0 20px}
+.lux .hero img{width:84px;filter:drop-shadow(0 8px 22px #0a63ff99)}
+.lux .hero .brand{font-size:32px}
+.glass{padding:22px 16px 16px;border-radius:28px;border:1px solid transparent;background:linear-gradient(#0b1533e8,#070e25f2) padding-box,linear-gradient(160deg,#6ea4ff,#1b2a55 35%,#1b2a55 65%,#0a63ff) border-box;box-shadow:0 24px 60px #000a,0 0 40px #0a63ff2e;backdrop-filter:blur(14px)}
+.glass h2{text-align:center;font-size:23px}
+.glass .sub{text-align:center;color:var(--mute);font-size:13px;margin:6px 0 18px}
+.glass .field{height:56px;border-radius:16px;margin-bottom:12px;background:#0a1230;transition:border-color .2s,box-shadow .2s}
+.glass .field:focus-within{box-shadow:0 0 0 3px #0a63ff33}
+.glass .field>svg{color:#6ea4ff}
+.glass .primary{margin-top:4px;box-shadow:0 10px 30px #0a63ff66}
+.meter{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;align-items:center;margin:-2px 4px 12px}
+.meter i{height:4px;border-radius:4px;background:#22305a}
+.meter small{font-size:11px;min-width:88px;text-align:end}
+.meter[data-n="1"] i:nth-child(1){background:#ff4d63}
+.meter[data-n="2"] i:nth-child(-n+2){background:#ffb020}
+.meter[data-n="3"] i{background:#22c98a}
