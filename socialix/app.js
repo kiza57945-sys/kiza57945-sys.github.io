@@ -46,9 +46,7 @@ const I = {
   share:ic('<path d="M14 5l7 7-7 7v-4c-6 0-9 2-11 5 0-6 3-11 11-11z"/>'),
   trash:ic('<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>'),
   check:ic('<path d="M12 2l2.6 2 3.3-.1 1 3.100 2.7 1.9-1.100 3.100 1.100 3.100-2.700 1.900-1 3.100-3.300-.1L12 22l-2.6-2-3.3.1-1-3.100-2.700-1.900L3.500 12 2.400 8.900 5.100 7l1-3.100 3.300.1z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'),
-  g:'<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.600 1.200 9.100 3.600l6.800-6.800C35.800 2.400 30.300 0 24 0 14.600 0 6.500 5.400 2.600 13.200l7.900 6.100C12.400 13.600 17.700 9.500 24 9.5z"/><path fill="#4285F4" d="M47 24.500c0-1.600-.1-3.100-.4-4.500H24v9h12.900c-.6 3-2.300 5.500-4.800 7.200l7.700 6C44.300 38 47 31.800 47 24.500z"/><path fill="#FBBC05" d="M10.500 28.700a14.500 14.500 0 010-9.400l-7.900-6.100a24 24 0 000 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>',
-  apple:'<svg viewBox="0 0 24 24" style="fill:#fff"><path d="M16.400 12.700c0-2.500 2-3.700 2.100-3.800-1.200-1.700-3-1.900-3.600-2-1.500-.2-3 .9-3.800.9s-2-.9-3.300-.8c-1.700 0-3.200 1-4.100 2.500-1.800 3-.5 7.500 1.200 10 .8 1.200 1.800 2.500 3.100 2.500 1.300-.1 1.700-.8 3.300-.8s2 .8 3.300.8 2.200-1.200 3-2.400c1-1.400 1.400-2.700 1.400-2.800 0 0-2.600-1-2.600-4.100zM14 5.200c.7-.8 1.100-2 1-3.200-1 0-2.200.7-2.900 1.500-.6.7-1.200 1.900-1 3 1.100.1 2.200-.5 2.900-1.300z"/></svg>',
-  tg:'<svg viewBox="0 0 24 24" style="fill:#39a7f0"><path d="M21.900 3.300L2.800 10.700c-1.300.5-1.3 1.300-.2 1.600l4.900 1.500 1.900 5.800c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.400-2.300 5 3.700c.9.5 1.600.2 1.800-.9l3.200-15.3c.4-1.300-.5-2-1.7-1.900zM8.500 13.4l10.400-6.5c.5-.3 1-.1.6.2l-8.900 8-.3 3.600z"/></svg>'
+  g:'<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.600 1.200 9.100 3.600l6.800-6.800C35.800 2.400 30.300 0 24 0 14.600 0 6.500 5.400 2.600 13.200l7.900 6.100C12.400 13.600 17.700 9.500 24 9.5z"/><path fill="#4285F4" d="M47 24.500c0-1.600-.1-3.100-.4-4.500H24v9h12.900c-.6 3-2.300 5.500-4.800 7.200l7.700 6C44.300 38 47 31.800 47 24.500z"/><path fill="#FBBC05" d="M10.500 28.700a14.500 14.500 0 010-9.400l-7.900-6.100a24 24 0 000 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>'
 };
 const DECO = `<svg class="deco" viewBox="0 0 400 800" preserveAspectRatio="none" style="stroke:none">
 <defs><linearGradient id="a" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f74ff"/><stop offset=".55" stop-color="#0a1f5c"/><stop offset="1" stop-color="#040a1c"/></linearGradient></defs>
@@ -81,7 +79,7 @@ function auth(signup = false) {
     <label class="field">${I.lock}<input id="pw" type="password" placeholder="${t('pass')}" autocomplete="${signup ? 'new-password' : 'current-password'}"><button type="button" data-a="eye">${I.eyeoff}</button></label>
     <button class="primary">${signup ? I.adduser + t('signup') : I.login + t('login')}</button>
     ${signup ? '<div style="height:20px"></div>' : `<div class="or">${t('or')}</div>
-    <div class="social"><button type="button" data-a="oauth" data-p="google" aria-label="Google">${I.g}</button><button type="button" data-a="oauth" data-p="apple" aria-label="Apple">${I.apple}</button><button type="button" data-a="oauth" data-p="telegram" aria-label="Telegram">${I.tg}</button></div>`}
+    <div class="social"><button type="button" data-a="oauth" data-p="google" aria-label="Google">${I.g}</button></div>`}
     <button type="button" class="ghost" data-a="mode" data-s="${signup ? '' : 1}">${signup ? t('have') : I.adduser + t('create')}</button>
   </form>`;
   app.querySelector('form').onsubmit = async e => {
